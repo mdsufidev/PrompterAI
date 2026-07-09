@@ -14,6 +14,23 @@ import {
   StickyNote
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "PromptAI - AI Prompt Generator for ChatGPT, Midjourney and Prompt Engineering",
+  description:
+    "Use PromptAI to create structured AI prompts for ChatGPT, Gemini, Claude, Midjourney, coding, SEO, marketing, resumes, and AI image generation.",
+  keywords: [
+    "AI Prompt Generator",
+    "PromptAI",
+    "PrompterAI",
+    "Best Midjourney Prompts",
+    "Prompt Engineering Tool",
+    "ChatGPT prompts",
+    "AI prompt templates",
+    "AI image prompt generator"
+  ]
+};
 
 type Category = {
   title: string;
@@ -44,20 +61,29 @@ const examples = [
 
 const faqs = [
   {
-    question: "Which AI tools does PrompterAI support?",
-    answer: "You can use the generated prompts with ChatGPT, Gemini, Groq, Claude, Cursor, Midjourney, and most modern AI tools."
+    question: "What is PromptAI and how does it help me write better AI prompts?",
+    answer:
+      "PromptAI is an AI Prompt Generator and prompt engineering tool that turns a simple idea into a structured, copy-ready prompt with role, goal, context, requirements, constraints, and output format."
   },
   {
-    question: "Do I need technical knowledge?",
-    answer: "No. Choose a category, describe your idea in simple words, and PrompterAI structures the prompt for you."
+    question: "Can PromptAI create prompts for ChatGPT, Gemini, Claude, and Groq?",
+    answer:
+      "Yes. PromptAI creates clear prompts you can use with ChatGPT, Gemini, Claude, Groq, Cursor, and other modern AI assistants."
   },
   {
-    question: "Can I start from examples?",
-    answer: "Yes. Popular examples open the generator with a ready starting idea so you can edit and generate quickly."
+    question: "Can I generate Midjourney prompts with model versions and aspect ratios?",
+    answer:
+      "Yes. For image prompts, PromptAI helps organize subject, style, lighting, camera angle, mood, negative prompt, aspect ratio such as --ar 16:9, and model guidance such as --v 6.0."
   },
   {
-    question: "Is this only for writing prompts?",
-    answer: "No. You can create prompts for coding, UI design, resumes, marketing, images, videos, study plans, and business work."
+    question: "Do I need prompt engineering experience to use PromptAI?",
+    answer:
+      "No. Choose a category, describe your idea in normal language, and PromptAI structures the prompt so it is easier for AI tools to follow."
+  },
+  {
+    question: "What kinds of prompts can PromptAI generate?",
+    answer:
+      "PromptAI can generate prompts for coding, UI design, websites, resumes, SEO content, marketing campaigns, image generation, video scripts, study plans, and business strategy."
   }
 ];
 
@@ -76,9 +102,50 @@ const steps = [
   }
 ];
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      name: "PromptAI",
+      alternateName: "PrompterAI",
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "Web",
+      description:
+        "PromptAI is an AI Prompt Generator and prompt engineering tool for creating structured prompts for ChatGPT, Gemini, Claude, Groq, Midjourney, coding, SEO, marketing, resumes, and image generation.",
+      featureList: [
+        "AI Prompt Generator",
+        "Prompt Engineering Tool",
+        "Best Midjourney Prompts",
+        "ChatGPT prompt templates",
+        "AI image prompt generator",
+        "Coding prompt generator",
+        "SEO and marketing prompt generator"
+      ],
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: faqs.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer
+        }
+      }))
+    }
+  ]
+};
+
 export default function HomePage() {
   return (
     <div className="home-page overflow-hidden bg-neutral-50 text-neutral-900 transition-colors duration-300 dark:!bg-neutral-950 dark:text-neutral-100">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <HeroSection />
       <CategorySection />
       <HowItWorksSection />
@@ -96,15 +163,15 @@ function HeroSection() {
         <div>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white/80 px-4 py-2 text-sm font-medium text-neutral-600 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-400">
             <Sparkles size={16} className="text-[#ffffff]" />
-            Prompt generator for modern AI tools
+            PromptAI prompt generator for modern AI tools
           </div>
 
           <h1 className="max-w-4xl text-5xl font-semibold tracking-tight text-neutral-950 dark:text-neutral-100 sm:text-6xl lg:text-7xl">
-            Create better AI prompts in seconds.
+            PromptAI creates better AI prompts in seconds.
           </h1>
 
           <p className="mt-6 max-w-2xl text-lg leading-8 text-neutral-600 dark:text-neutral-400 sm:text-xl">
-            Choose a category, describe your idea, and get a ready-to-use prompt for ChatGPT, Gemini, Groq, Claude, and more.
+            Use an AI Prompt Generator and prompt engineering tool to create ready-to-use prompts for ChatGPT, Gemini, Groq, Claude, Midjourney, and more.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -170,10 +237,10 @@ function PromptPreviewCard() {
 
 function PreviewBlock({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-neutral-900 dark:shadow-none">
+    <article className="rounded-2xl bg-white p-4 shadow-sm transition-colors duration-300 dark:bg-neutral-900 dark:shadow-none">
       <p className="text-xs font-semibold uppercase tracking-wide text-neutral-500 dark:text-neutral-500">{title}</p>
       <p className="mt-2 text-sm leading-6 text-neutral-900 dark:text-neutral-100">{text}</p>
-    </div>
+    </article>
   );
 }
 
@@ -212,15 +279,15 @@ function HowItWorksSection() {
   return (
     <section id="how-it-works" className="bg-white transition-colors duration-300 dark:!bg-neutral-950">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
-        <SectionHeading eyebrow="How It Works" title="A simple flow that stays out of your way." description="No complicated setup. PrompterAI keeps the process focused so users can move from idea to copy-ready prompt quickly." />
+        <SectionHeading eyebrow="How It Works" title="A simple flow that stays out of your way." description="No complicated setup. PromptAI keeps the process focused so users can move from idea to copy-ready prompt quickly." />
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {steps.map((step, index) => (
-            <div key={step.title} className="rounded-[28px] border border-neutral-200 bg-neutral-50 p-6 shadow-sm transition-colors duration-300 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none">
+            <article key={step.title} className="rounded-[28px] border border-neutral-200 bg-neutral-50 p-6 shadow-sm transition-colors duration-300 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-900 text-sm font-semibold text-white dark:bg-white dark:text-neutral-900">{index + 1}</div>
               <h3 className="mt-6 text-lg font-semibold text-neutral-900 dark:text-neutral-100">{step.title}</h3>
               <p className="mt-3 text-sm leading-6 text-neutral-600 dark:text-neutral-400">{step.description}</p>
-            </div>
+            </article>
           ))}
         </div>
       </div>
@@ -262,12 +329,14 @@ function FaqSection() {
 
         <div className="mt-8 grid gap-3">
           {faqs.map((item) => (
-            <details key={item.question} className="group rounded-[24px] border border-neutral-200 bg-neutral-50 p-5 shadow-sm transition-colors duration-300 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-neutral-900 dark:text-neutral-100">
+            <details key={item.question} itemScope itemProp="mainEntity" itemType="https://schema.org/Question" className="group rounded-[24px] border border-neutral-200 bg-neutral-50 p-5 shadow-sm transition-colors duration-300 dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none">
+              <summary itemProp="name" className="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-semibold text-neutral-900 dark:text-neutral-100">
                 {item.question}
                 <ChevronRight size={18} className="shrink-0 text-neutral-500 transition group-open:rotate-90 dark:text-neutral-400" />
               </summary>
-              <p className="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-400">{item.answer}</p>
+              <div itemScope itemProp="acceptedAnswer" itemType="https://schema.org/Answer">
+                <p itemProp="text" className="mt-4 text-sm leading-7 text-neutral-600 dark:text-neutral-400">{item.answer}</p>
+              </div>
             </details>
           ))}
         </div>

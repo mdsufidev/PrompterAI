@@ -1,8 +1,8 @@
-# PrompterAI
+# PromptAI
 
-PrompterAI is a modern AI-powered prompt generator built to help users create clear, structured, and copy-ready prompts for different tasks. Users can choose a category, add their requirements, select optional settings, and generate a polished prompt through secure server-side AI generation.
+PromptAI, also known as PrompterAI, is a modern AI-powered prompt generator built to help users create clear, structured, and copy-ready prompts for different tasks. Users can choose a category, add their requirements, select optional settings, and generate a polished prompt through secure server-side AI generation.
 
-The main purpose of PrompterAI is to make prompt writing easier for students, developers, creators, marketers, freelancers, and professionals.
+The main purpose of PromptAI is to make prompt writing easier for students, developers, creators, marketers, freelancers, and professionals.
 
 ## ✨ Key Features
 
@@ -21,7 +21,7 @@ The main purpose of PrompterAI is to make prompt writing easier for students, de
 
 ## 🎯 Use Cases
 
-PrompterAI can be used for:
+PromptAI can be used for:
 
 - Coding prompts
 - Debugging prompts
@@ -50,7 +50,7 @@ PrompterAI can be used for:
 ## 📁 Project Structure
 
 ```bash
-PrompterAI/
+PromptAI/
 ├── app/
 │   ├── api/
 │   │   └── generate-prompt/
@@ -99,7 +99,7 @@ GEMINI_MODEL=gemini-3.5-flash
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=llama-3.3-70b-versatile
 
-NEXT_PUBLIC_APP_NAME=PrompterAI
+NEXT_PUBLIC_APP_NAME=PromptAI
 ```
 
 `.env.example` should be used only as a safe template. Real API keys must be added only in `.env.local` or your hosting provider environment settings.
@@ -126,7 +126,7 @@ npm run start
 
 ## 🚀 Deployment
 
-PrompterAI can be deployed on Vercel.
+PromptAI can be deployed on Vercel.
 
 1. Import the repository into Vercel.
 2. Open Project Settings.
@@ -144,7 +144,7 @@ PrompterAI can be deployed on Vercel.
 
 ## 🔁 AI Fallback Behavior
 
-PrompterAI tries Gemini first. If Gemini fails due to a temporary issue such as timeout, network failure, rate limit, or server error, Groq is used as a fallback.
+PromptAI tries Gemini first. If Gemini fails due to a temporary issue such as timeout, network failure, rate limit, or server error, Groq is used as a fallback.
 
 If only the Groq API key is configured, the app can still generate prompts using Groq. If no provider key is configured, the frontend should show a friendly temporary-unavailable message.
 
@@ -177,7 +177,6 @@ Java Developer | Web & Software Engineer
 
 - GitHub: [mdsufidev](https://github.com/mdsufidev)
 - LinkedIn: [mdsufidev](https://www.linkedin.com/in/mdsufidev/)
-- Portfolio: [muhammadsufiyan.filewalatool.com](https://muhammadsufiyan.filewalatool.com/)
 
 ## ⭐ Support
 

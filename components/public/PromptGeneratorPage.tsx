@@ -883,7 +883,7 @@ export default function PromptGeneratorPage({ initialCategory, initialIdea }: { 
           </div>
         </Surface>
 
-        <Card className={cn("h-fit w-full max-w-full overflow-hidden rounded-2xl p-4 sm:p-5 lg:sticky lg:top-24", mobileView === "form" && "hidden lg:block")}>
+        <Card as="article" className={cn("h-fit w-full max-w-full overflow-hidden rounded-2xl p-4 sm:p-5 lg:sticky lg:top-24", mobileView === "form" && "hidden lg:block")}>
           <div className="mb-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
               <h2 className="text-[22px] font-semibold text-[#1d1d1f] sm:text-xl">Generated prompt</h2>
@@ -902,7 +902,26 @@ export default function PromptGeneratorPage({ initialCategory, initialIdea }: { 
             </div>
           ) : generatedPrompt ? (
             <>
-              <pre className="max-h-[62vh] w-full max-w-full overflow-y-auto overflow-x-hidden whitespace-pre-wrap wrap-break-word rounded-2xl border border-black/6 bg-[#fbfbfd] p-4 text-[15px] leading-7 text-[#1d1d1f] sm:max-h-[460px] sm:text-sm sm:leading-6">{generatedPrompt}</pre>
+              <dl className="mb-3 grid gap-2 rounded-2xl border border-black/6 bg-[#fbfbfd] p-3 text-xs text-[#6e6e73] sm:grid-cols-2">
+                <div>
+                  <dt className="font-semibold text-[#1d1d1f]">Prompt category</dt>
+                  <dd>{config.title}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-[#1d1d1f]">Target AI</dt>
+                  <dd>{targetAI}</dd>
+                </div>
+                {isImageCategory ? (
+                  <div className="sm:col-span-2">
+                    <dt className="font-semibold text-[#1d1d1f]">Image prompt structure</dt>
+                    <dd>subject, style tags, mood, camera angle, lighting, negative prompt, aspect ratio like --ar 16:9, and model guidance like --v 6.0</dd>
+                  </div>
+                ) : null}
+              </dl>
+              <article itemScope itemType="https://schema.org/CreativeWork" className="rounded-2xl border border-black/6 bg-[#fbfbfd] p-4">
+                <h3 itemProp="headline" className="mb-3 text-sm font-semibold text-[#1d1d1f]">{config.title} prompt for {targetAI}</h3>
+                <pre itemProp="text" className="max-h-[62vh] w-full max-w-full overflow-y-auto overflow-x-hidden whitespace-pre-wrap wrap-break-word text-[15px] leading-7 text-[#1d1d1f] sm:max-h-[460px] sm:text-sm sm:leading-6">{generatedPrompt}</pre>
+              </article>
               <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
                 <Button type="button" variant="secondary" onClick={copyPrompt} className="w-full px-4">
                   <Clipboard size={16} /> Copy

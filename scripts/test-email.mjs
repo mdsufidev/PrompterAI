@@ -72,7 +72,7 @@ loadEnvFile(".env");
 
 const smtp = getSmtpConfig();
 const to = getArg("to", smtp.user);
-const fromName = getArg("fromName", "PromptWala SMTP Test");
+const fromName = getArg("fromName", "PromptAI SMTP Test");
 
 console.log("SMTP test starting with config:", {
   host: smtp.host,
@@ -120,11 +120,11 @@ try {
   const info = await transporter.sendMail({
     from: `"${fromName}" <${smtp.user}>`,
     to,
-    subject: "PromptWala SMTP test",
-    text: "This is a standalone Nodemailer SMTP test from PromptWala.",
+    subject: "PromptAI SMTP test",
+    text: "This is a standalone Nodemailer SMTP test from PromptAI.",
     html: `
       <div style="font-family:Arial,sans-serif;line-height:1.6;color:#111827">
-        <h2>PromptWala SMTP test</h2>
+        <h2>PromptAI SMTP test</h2>
         <p>This email was sent by <code>scripts/test-email.mjs</code>.</p>
         <p>If you received it, SMTP authentication and sending are working outside Next.js.</p>
       </div>

@@ -6,8 +6,61 @@ import { ToastProvider } from "@/components/Toast";
 import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
-  title: "PrompterAI - AI Prompt Generator",
-  description: "Create better AI prompts in seconds.",
+  metadataBase: new URL("https://promptai.app"),
+  applicationName: "PromptAI",
+  title: {
+    default: "PromptAI - AI Prompt Generator and Prompt Engineering Tool",
+    template: "%s | PromptAI"
+  },
+  description:
+    "PromptAI, also known as PrompterAI, is an AI Prompt Generator and prompt engineering tool for ChatGPT, Gemini, Claude, Midjourney, coding, marketing, SEO, resumes, and image prompts.",
+  keywords: [
+    "AI Prompt Generator",
+    "PromptAI",
+    "PrompterAI",
+    "Best Midjourney Prompts",
+    "Prompt Engineering Tool",
+    "ChatGPT prompt generator",
+    "AI image prompt generator",
+    "SEO prompt generator",
+    "coding prompt generator",
+    "marketing prompt generator"
+  ],
+  authors: [{ name: "PromptAI" }],
+  creator: "PromptAI",
+  publisher: "PromptAI",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1
+    }
+  },
+  openGraph: {
+    type: "website",
+    siteName: "PromptAI",
+    title: "PromptAI - AI Prompt Generator and Prompt Engineering Tool",
+    description:
+      "Generate structured prompts for ChatGPT, Gemini, Claude, Midjourney, coding, marketing, SEO, resumes, and AI image tools.",
+    images: [
+      {
+        url: "/prompterai-logo.png",
+        width: 850,
+        height: 300,
+        alt: "PromptAI AI Prompt Generator"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PromptAI - AI Prompt Generator",
+    description: "Create copy-ready AI prompts for ChatGPT, Gemini, Claude, Midjourney, coding, marketing, SEO, and more.",
+    images: ["/prompterai-logo.png"]
+  },
   icons: {
     icon: "/favicon.png",
     apple: "/apple-touch-icon.png"

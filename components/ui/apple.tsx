@@ -45,8 +45,12 @@ export function ButtonLink({
   );
 }
 
-export function Card({ className, ...props }: ComponentPropsWithoutRef<"div">) {
-  return <div {...props} className={cn("rounded-2xl border border-black/6 bg-white/85 p-5 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-neutral-900/85", className)} />;
+export function Card({
+  as: Element = "div",
+  className,
+  ...props
+}: ComponentPropsWithoutRef<"div"> & { as?: "div" | "article" }) {
+  return <Element {...props} className={cn("rounded-2xl border border-black/6 bg-white/85 p-5 shadow-sm backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-neutral-900/85", className)} />;
 }
 
 export function Surface({ className, ...props }: ComponentPropsWithoutRef<"section">) {
