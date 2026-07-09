@@ -1,41 +1,96 @@
 # PrompterAI
 
-PrompterAI is a browser-first Next.js App Router prompt generator. Users choose a category, add basic instructions and optional settings, then receive a polished copy-ready prompt generated through secure server-side Route Handlers.
+PrompterAI is a modern AI-powered prompt generator built to help users create clear, structured, and copy-ready prompts for different tasks. Users can choose a category, add their requirements, select optional settings, and generate a polished prompt through secure server-side AI generation.
 
-## Features
+The main purpose of PrompterAI is to make prompt writing easier for students, developers, creators, marketers, freelancers, and professionals.
 
-- Google Gemini primary generation with Groq automatic fallback
-- Secure `/api/generate-prompt` Route Handler with Zod validation
-- Best-effort in-memory rate limiting: 10 generations per IP per 10 minutes
-- Prompt categories for coding, design, image, video, SEO, resume, marketing, freelancing, and more
+## ✨ Key Features
+
+- AI-powered prompt generation
+- Google Gemini as the primary AI provider
+- Groq fallback support for better reliability
+- Secure server-side prompt generation using API Route Handlers
+- Zod-based request validation
+- Best-effort in-memory rate limiting
+- Multiple prompt categories such as coding, design, image, video, SEO, resume, marketing, freelancing, and more
 - Copy, edit, save, regenerate, and download generated prompts
-- Local prompt history, saved prompts, selected options, and dark mode preference
-- Mobile responsive UI with dark mode compatibility
+- Local prompt history and saved prompts
+- Dark mode support
+- Mobile responsive user interface
+- Beginner-friendly prompt structure
 
-## Technology Stack
+## 🎯 Use Cases
+
+PrompterAI can be used for:
+
+- Coding prompts
+- Debugging prompts
+- Website and UI design prompts
+- Image generation prompts
+- Video generation prompts
+- SEO content prompts
+- Resume and cover letter prompts
+- Marketing copy prompts
+- Freelancing proposal prompts
+- Blog and article writing prompts
+- Social media content prompts
+- Interview preparation prompts
+- Business and productivity prompts
+
+## 🛠️ Technology Stack
 
 - Next.js App Router
-- React and TypeScript
+- React
+- TypeScript
 - Tailwind CSS
-- `@google/genai`
-- `groq-sdk`
-- `zod`
+- Google Gemini API
+- Groq SDK
+- Zod
 
-## Installation
+## 📁 Project Structure
+
+```bash
+PrompterAI/
+├── app/
+│   ├── api/
+│   │   └── generate-prompt/
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+├── lib/
+│   └── ai/
+├── public/
+├── .env.example
+├── package.json
+└── README.md
+```
+
+> The structure may change as the project grows.
+
+## ⚙️ Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/mdsufidev/PrompterAI.git
+cd PrompterAI
+```
+
+Install dependencies:
 
 ```bash
 npm install
 ```
 
-Install the AI dependencies if they are not already present:
+Install AI-related dependencies if they are not already installed:
 
 ```bash
 npm install @google/genai groq-sdk zod
 ```
 
-## Environment Variables
+## 🔐 Environment Variables
 
-Create `.env.local` in the project root. Do not commit this file.
+Create a `.env.local` file in the project root. Do not commit this file.
 
 ```env
 GEMINI_API_KEY=your_google_gemini_api_key
@@ -43,58 +98,91 @@ GEMINI_MODEL=gemini-3.5-flash
 
 GROQ_API_KEY=your_groq_api_key
 GROQ_MODEL=llama-3.3-70b-versatile
+
+NEXT_PUBLIC_APP_NAME=PrompterAI
 ```
 
-`.env.example` is included as a safe template. Paste real keys only into `.env.local` or your Vercel project settings.
+`.env.example` should be used only as a safe template. Real API keys must be added only in `.env.local` or your hosting provider environment settings.
 
-## API Keys
+## ▶️ Run Locally
 
-Create a Gemini API key from Google AI Studio:
-
-1. Open `https://aistudio.google.com/apikey`.
-2. Create or select a Google Cloud project if prompted.
-3. Generate an API key.
-4. Paste it into `GEMINI_API_KEY`.
-
-Create a Groq API key:
-
-1. Open `https://console.groq.com/keys`.
-2. Sign in and create an API key.
-3. Paste it into `GROQ_API_KEY`.
-
-## Run Locally
+Start the development server:
 
 ```bash
 npm run dev
+```
+
+Create a production build:
+
+```bash
 npm run build
+```
+
+Start the production server:
+
+```bash
 npm run start
 ```
 
-## Vercel Deployment
+## 🚀 Deployment
+
+PrompterAI can be deployed on Vercel.
 
 1. Import the repository into Vercel.
-2. Open Project Settings, then Environment Variables.
-3. Add `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY`, `GROQ_MODEL`, and `NEXT_PUBLIC_APP_NAME`.
-4. Redeploy after changing environment variables.
+2. Open Project Settings.
+3. Add the required environment variables.
+4. Redeploy the project after adding or changing environment variables.
 
-## Security Rules
+## 🔒 Security Notes
 
-- API keys are read only in server-side Route Handlers and `lib/ai/*`.
+- API keys are used only on the server side.
 - Do not create `NEXT_PUBLIC_GEMINI_API_KEY` or `NEXT_PUBLIC_GROQ_API_KEY`.
 - Do not store API keys in localStorage.
-- Generated output is rendered as text, not unsafe HTML.
-- Requests are validated with Zod and size-limited before provider calls.
+- User input is validated before AI provider calls.
+- Generated output should be rendered as text, not unsafe HTML.
+- Rate limiting helps reduce abuse.
 
-## Fallback Behavior
+## 🔁 AI Fallback Behavior
 
-`/api/generate-prompt` tries Gemini first with `store: false` and stateless input. Gemini is retried once only for temporary failures such as timeout, network failure, rate limit, or HTTP 5xx. If Gemini still fails temporarily, Groq is used automatically. Invalid user input does not trigger fallback.
+PrompterAI tries Gemini first. If Gemini fails due to a temporary issue such as timeout, network failure, rate limit, or server error, Groq is used as a fallback.
 
-If only `GROQ_API_KEY` is configured, PrompterAI can still generate through Groq fallback. If neither provider is configured, the frontend shows a friendly temporary-unavailable message.
+If only the Groq API key is configured, the app can still generate prompts using Groq. If no provider key is configured, the frontend should show a friendly temporary-unavailable message.
 
-## Troubleshooting
+## 🧩 Troubleshooting
 
-- `Prompt generation is temporarily unavailable`: check that provider keys are set in `.env.local` or Vercel.
-- HTTP 429: wait for the cooldown shown in the UI.
-- Empty AI output: regenerate with clearer instructions.
-- Build errors after dependency changes: delete `.next`, run `npm install`, then `npm run build`.
-- Vercel env changes not applying: redeploy the project.
+| Problem | Solution |
+|---|---|
+| Prompt generation is temporarily unavailable | Check API keys in `.env.local` or Vercel settings |
+| HTTP 429 error | Wait for cooldown and try again |
+| Empty AI output | Regenerate with clearer instructions |
+| Build error after dependency changes | Delete `.next`, run `npm install`, then `npm run build` |
+| Vercel env changes not applying | Redeploy the project |
+
+## 🔮 Future Improvements
+
+- User authentication
+- Save prompts to account
+- Prompt sharing system
+- Prompt templates library
+- Advanced prompt customization
+- Multi-language support
+- SEO-friendly prompt pages
+- Prompt rating system
+- Admin dashboard
+
+## 👨‍💻 Author
+
+**Muhammad Sufiyan**  
+Java Developer | Web & Software Engineer
+
+- GitHub: [mdsufidev](https://github.com/mdsufidev)
+- LinkedIn: [mdsufidev](https://www.linkedin.com/in/mdsufidev/)
+- Portfolio: [muhammadsufiyan.filewalatool.com](https://muhammadsufiyan.filewalatool.com/)
+
+## ⭐ Support
+
+If you like this project, consider giving it a star on GitHub.
+
+## 📄 License
+
+This project is available for learning, portfolio, and development purposes.
