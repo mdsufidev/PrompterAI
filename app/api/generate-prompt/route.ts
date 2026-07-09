@@ -6,7 +6,7 @@ import { checkRateLimit, getClientIp } from "@/lib/rateLimit/memoryRateLimit";
 import { generatePromptSchema } from "@/lib/validation/generatePromptSchema";
 
 export const runtime = "nodejs";
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 const MAX_BODY_BYTES = 14_000;
 

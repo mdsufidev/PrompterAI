@@ -7,7 +7,11 @@ import { AuthProvider } from "@/context/AuthContext";
 
 export const metadata: Metadata = {
   title: "PrompterAI - AI Prompt Generator",
-  description: "Create better AI prompts in seconds."
+  description: "Create better AI prompts in seconds.",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/apple-touch-icon.png"
+  }
 };
 
 const themeScript = `
