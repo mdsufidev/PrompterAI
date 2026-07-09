@@ -1,0 +1,39 @@
+type User @table {
+  firebaseUid: String! @unique
+  email: String! @unique
+  displayName: String!
+  profileImg: String
+  welcomeEmailSent: Boolean! @default(value: false)
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type Category @table {
+  categoryName: String!
+  slug: String!
+}
+
+type Prompt @table {
+  title: String!
+  systemPrompt: String!
+  variables: String
+  status: String! @default(value: "draft")
+  likesCount: Int! @default(value: 0)
+  createdAt: Timestamp! @default(expr: "request.time")
+  updatedAt: Timestamp! @default(expr: "request.time")
+
+  user: User!
+  category: Category!
+}
+
+type Like @table(key: ["user", "prompt"]) {
+  user: User!
+  prompt: Prompt!
+  createdAt: Timestamp! @default(expr: "request.time")
+}
+
+type Comment @table {
+  content: String!
+  user: User!
+  prompt: Prompt!
+  createdAt: Timestamp! @default(expr: "request.time")
+}

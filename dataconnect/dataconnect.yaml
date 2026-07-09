@@ -1,0 +1,12 @@
+specVersion: "v1"
+serviceId: promptwala-9146f-service
+location: us-east4
+schema:
+  source: "./schema"
+  datasource:
+    postgresql:
+      database: promptwala-9146f-database
+      cloudSql:
+        instanceId: promptwala-9146f-instance
+connectorDirs:
+  - "./connector"

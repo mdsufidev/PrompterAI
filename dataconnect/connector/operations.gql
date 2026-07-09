@@ -1,0 +1,207 @@
+mutation InsertUser(
+  $firebaseUid: String!
+  $email: String!
+  $displayName: String!
+  $profileImg: String
+) @auth(level: PUBLIC, insecureReason: "Server action controls when Firebase Auth users are synced.") {
+  user_insert(
+    data: {
+      firebaseUid: $firebaseUid
+      email: $email
+      displayName: $displayName
+      profileImg: $profileImg
+    }
+  )
+}
+
+mutation UpdateUser($userId: UUID!, $email: String!, $displayName: String!, $profileImg: String) @auth(level: PUBLIC, insecureReason: "Admin UI controls user profile updates.") {
+  user_update(
+    key: { id: $userId }
+    data: {
+      email: $email
+      displayName: $displayName
+      profileImg: $profileImg
+    }
+  )
+}
+
+mutation MarkWelcomeEmailSent($userId: UUID!) @auth(level: PUBLIC, insecureReason: "Server action marks welcome email delivery state.") {
+  user_update(key: { id: $userId }, data: { welcomeEmailSent: true })
+}
+
+mutation DeleteUser($userId: UUID!) @auth(level: PUBLIC, insecureReason: "Admin UI controls user record deletion.") {
+  user_delete(key: { id: $userId })
+}
+
+query GetUserByFirebaseUid($firebaseUid: String!) @auth(level: PUBLIC, insecureReason: "Server action reads the synced Firebase Auth user row.") {
+  users(where: { firebaseUid: { eq: $firebaseUid } }, limit: 1) {
+    id
+    firebaseUid
+    email
+    displayName
+    profileImg
+    welcomeEmailSent
+    createdAt
+  }
+}
+
+query GetUserByEmail($email: String!) @auth(level: PUBLIC, insecureReason: "Server action prevents duplicate Firebase Auth user rows.") {
+  users(where: { email: { eq: $email } }, limit: 1) {
+    id
+    firebaseUid
+    email
+    displayName
+    profileImg
+    welcomeEmailSent
+    createdAt
+  }
+}
+
+query ListUsers @auth(level: PUBLIC, insecureReason: "Admin UI lists synced application users.") {
+  users {
+    id
+    firebaseUid
+    email
+    displayName
+    profileImg
+    welcomeEmailSent
+    createdAt
+  }
+}
+
+query ListCategories @auth(level: PUBLIC, insecureReason: "Categories are public app metadata.") {
+  categories {
+    id
+    categoryName
+    slug
+  }
+}
+
+query GetCategoryBySlug($slug: String!) @auth(level: PUBLIC, insecureReason: "Categories are public app metadata.") {
+  categories(where: { slug: { eq: $slug } }, limit: 1) {
+    id
+    categoryName
+    slug
+  }
+}
+
+mutation InsertCategory($categoryName: String!, $slug: String!) @auth(level: PUBLIC, insecureReason: "Used by project setup to seed public app categories.") {
+  category_insert(data: { categoryName: $categoryName, slug: $slug })
+}
+
+query ListPrompts @auth(level: PUBLIC, insecureReason: "Published prompt listing is public in this app.") {
+  prompts {
+    id
+    title
+    systemPrompt
+    variables
+    status
+    likesCount
+    createdAt
+    updatedAt
+    user {
+      id
+      firebaseUid
+      email
+      displayName
+      profileImg
+      welcomeEmailSent
+      createdAt
+    }
+    category {
+      id
+      categoryName
+      slug
+    }
+  }
+}
+
+query GetPrompt($promptId: UUID!) @auth(level: PUBLIC, insecureReason: "Prompt detail reads are public in this app.") {
+  prompt(key: { id: $promptId }) {
+    id
+    title
+    systemPrompt
+    variables
+    status
+    likesCount
+    createdAt
+    updatedAt
+    user {
+      id
+      firebaseUid
+      email
+      displayName
+      profileImg
+      welcomeEmailSent
+      createdAt
+    }
+    category {
+      id
+      categoryName
+      slug
+    }
+  }
+}
+
+query ListPromptComments($promptId: UUID!) @auth(level: PUBLIC, insecureReason: "Prompt comments are visible with public prompt details.") {
+  comments(where: { promptId: { eq: $promptId } }) {
+    id
+    content
+    createdAt
+    user {
+      id
+      firebaseUid
+      email
+      displayName
+      profileImg
+      welcomeEmailSent
+      createdAt
+    }
+  }
+}
+
+query ListUserLikes($userId: UUID!) @auth(level: PUBLIC, insecureReason: "Used to render the signed-in user's liked state for public prompts.") {
+  likes(where: { userId: { eq: $userId } }) {
+    prompt {
+      id
+    }
+  }
+}
+
+mutation CreatePrompt(
+  $title: String!
+  $systemPrompt: String!
+  $variables: String
+  $status: String
+  $userId: UUID!
+  $categoryId: UUID!
+) @auth(level: PUBLIC, insecureReason: "Server action/client flow controls prompt creation.") {
+  prompt_insert(
+    data: {
+      title: $title
+      systemPrompt: $systemPrompt
+      variables: $variables
+      status: $status
+      user: { id: $userId }
+      category: { id: $categoryId }
+    }
+  )
+}
+
+mutation UpdatePromptStatus($promptId: UUID!, $status: String!) @auth(level: PUBLIC, insecureReason: "Application UI only exposes status updates to the prompt owner.") {
+  prompt_update(key: { id: $promptId }, data: { status: $status })
+}
+
+mutation LikePrompt($userId: UUID!, $promptId: UUID!, $likesCount: Int!) @auth(level: PUBLIC, insecureReason: "Application UI controls like creation for signed-in users.") {
+  like_insert(data: { user: { id: $userId }, prompt: { id: $promptId } })
+  prompt_update(key: { id: $promptId }, data: { likesCount: $likesCount })
+}
+
+mutation UnlikePrompt($userId: UUID!, $promptId: UUID!, $likesCount: Int!) @auth(level: PUBLIC, insecureReason: "Application UI controls like removal for signed-in users.") {
+  like_delete(key: { userId: $userId, promptId: $promptId })
+  prompt_update(key: { id: $promptId }, data: { likesCount: $likesCount })
+}
+
+mutation AddComment($content: String!, $userId: UUID!, $promptId: UUID!) @auth(level: PUBLIC, insecureReason: "Application UI controls comment creation for signed-in users.") {
+  comment_insert(data: { content: $content, user: { id: $userId }, prompt: { id: $promptId } })
+}
